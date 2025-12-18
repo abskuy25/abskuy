@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informasi & Kontak</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="home.html"><img src="images/logo2.png" alt="Logo"></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="informasi.html" class="active">Informasi</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="profil.html">Profil</a></li>
+    </ul>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- INFORMASI SECTION -->
+  <section id="informasi" class="informasi-section">
+    <div class="informasi-container">
+      <h1>Informasi Perusahaan</h1>
+      <p>Halaman ini berisi informasi penting tentang perusahaan, visi, misi, dan tujuan.</p>
+      
+      <h2>Visi</h2>
+      <p>Menjadi penyedia solusi TIK terkemuka di Indonesia berbasis jaringan melalui pemanfaatan aset strategis.</p>
+
+      <h2>Misi</h2>
+      <ul>
+        <li>✔ Memberikan layanan TIK yang terbaik di kelasnya kepada pelanggan guna meningkatkan nilai Perusahaan.</li>
+        <li>✔ Memenuhi kebutuhan dan harapan PLN secara proaktif dengan menyediakan solusi-solusi TIK yang inovatif dan memberikan nilai tambah.</li>
+        <li>✔ Membangun organisasi pembelajar yang berkinerja tinggi untuk mendorong Perusahaan mencapai bisnis yang unggul dan menjadi pilihan bagi talenta-talenta terbaik.</li>
+        <li>✔ Memberi kontribusi terhadap perkembangan telekomunikasi nasional.</li>
+      </ul>
+
+      <h2>Tujuan</h2>
+      <p>Membangun ekosistem bisnis yang sehat, berdaya saing, dan memberi dampak positif bagi masyarakat.</p>
+    </div>
+  </section>
+
+  <!-- KONTAK SECTION -->
+  <section id="kontak" class="contact-section">
+    <div class="contact-container">
+      <h1>Hubungi Kami</h1>
+      <p>Anda dapat menghubungi kami melalui alamat kantor atau media sosial berikut:</p>
+
+      <div class="contact-box">
+        <h3>Alamat Kantor</h3>
+        <p>Jl. Cendrawasih No. 14, Kreongan Atas, Jemberlor, Kecamatan Patrang, Kabupaten Jember, Jawa Timur.
+            Call & WA : 0813-5865-4320,</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Email</h3>
+        <p>info@mycompany.com</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Telepon</h3>
+        <p>+62 812 3456 7890</p>
+      </div>
+
+      <div class="contact-box">
+        <h3>Media Sosial</h3>
+        <div class="social-buttons">
+          <a href="#" class="facebook">Facebook</a>
+          <a href="#" class="instagram">Instagram</a>
+          <a href="#" class="twitter">Twitter</a>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <h3>Maps</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.102792894535!2d113.69984737410838!3d-8.156030983816773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695b4e0b8cb17%3A0x6a384a8e5c7a4b5!2sJl.%20Cendrawasih%20No.14%2C%20Jemberlor%2C%20Kec.%20Patrang%2C%20Kabupaten%20Jember%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1733555555555!5m2!1sid!2sid"
+          width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SCRIPT HAMBURGER MENU === -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      if (hamburger && navLinks) {
+        hamburger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navLinks.classList.toggle("active");
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!hamburger.contains(event.target) && !navLinks.contains(event.target)) {
+            navLinks.classList.remove("active");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

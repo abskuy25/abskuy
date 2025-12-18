@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pengguna</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- === FIREBASE SCRIPT === -->
+  <script type="module">
+    import { auth } from "./js/firebase-config.js";
+    import {
+      getFirestore, doc, getDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const db = getFirestore();
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        alert("Silakan login terlebih dahulu!");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Elemen HTML
+      const fotoEl = document.getElementById("profilFoto");
+      const namaEl = document.getElementById("nama");
+      const emailEl = document.getElementById("email");
+      const divisiEl = document.getElementById("divisi");
+      const createdAtEl = document.getElementById("createdAt");
+      const updatedAtEl = document.getElementById("updatedAt");
+      const tanggal_lahirEl = document.getElementById("tanggal_lahir");
+
+      // Ambil dokumen user
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      if (userSnap.exists()) {
+        const data = userSnap.data();
+
+        // Isi data profil
+        namaEl.textContent = data.nama || user.displayName || "Tidak ada nama";
+        emailEl.textContent = data.email || user.email || "-";
+        divisiEl.textContent = data.divisi || "-";
+        fotoEl.src = data.fotoURL || "https://cdn-icons-png.flaticon.com/512/847/847969.png";
+
+        createdAtEl.textContent = data.createdAt?.toDate
+          ? data.createdAt.toDate().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" })
+          : "-";
+
+        updatedAtEl.textContent = data.updatedAt?.toDate
+          ? data.updatedAt.toDate().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" })
+          : "-";
+
+        tanggal_lahirEl.textContent = data.tanggal_lahir || "-";
+
+      } else {
+        namaEl.textContent = user.displayName || "Pengguna";
+        emailEl.textContent = user.email || "-";
+        divisiEl.textContent = "-";
+        fotoEl.src = user.photoURL || "https://cdn-icons-png.flaticon.com/512/847/847969.png";
+
+        createdAtEl.textContent = "-";
+        updatedAtEl.textContent = "-";
+        tanggal_lahirEl.textContent = "-";
+      }
+    });
+
+    // Logout
+    window.logout = async function() {
+      await signOut(auth);
+      alert("Anda telah logout.");
+      window.location.href = "index.html";
+    };
+  </script>
+</head>
+
+<body>
+
+  <!-- === NAVBAR === -->
+  <nav class="navbar">
+    <a href="home.html"><img src="images/logo2.png" alt="Logo"></a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="informasi.html">Informasi</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="profil.html" style="color:#007bff;">Profil</a></li>
+    </ul>
+
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- === PROFIL SECTION === -->
+<section class="profil-section">
+  
+  <div class="profil-container">
+
+    <h1 class="profil-title">Profil Pengguna</h1>
+
+    <div class="profil-card">
+      <img id="profilFoto" class="profil-foto">
+
+      <div class="profil-info">
+        <h2 id="nama">Memuat...</h2>
+        <p><strong>Email:</strong> <span id="email">-</span></p>
+        <p><strong>Divisi:</strong> <span id="divisi">-</span></p>
+
+        <p><strong>Dibuat pada:</strong> <span id="createdAt">-</span></p>
+        <p><strong>Diperbarui pada:</strong> <span id="updatedAt">-</span></p>
+        <p><strong>Tanggal lahir:</strong> <span id="tanggal_lahir">-</span></p>
+      </div>
+    </div>
+
+    <div class="logout-container">
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+</section>
+
+  <!-- === HAMBURGER MENU === -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      hamburger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        navLinks.classList.toggle("active");
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!hamburger.contains(event.target) && !navLinks.contains(event.target)) {
+          navLinks.classList.remove("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

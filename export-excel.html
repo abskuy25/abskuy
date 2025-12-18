@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Export Excel</title>
+  <meta charset="UTF-8" />
+</head>
+<body>
+
+<h2>Export Absensi</h2>
+<button id="btnExport">Download Excel</button>
+
+<script type="module">
+import { db } from "./js/firebase-config.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// =============================
+// 1) Ambil semua data absensi
+// =============================
+async function loadAllData() {
+  const usersSnap = await getDocs(collection(db, "users"));
+  const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  
+  const allRows = [];
+
+  for (const u of users) {
+    const riwayatSnap = await getDocs(collection(db, "absensi", u.id, "riwayat"));
+    riwayatSnap.forEach(r => {
+      const d = r.data();
+      allRows.push({
+        nama: u.nama || "Tanpa Nama",
+        tanggal: d.tanggal || "-",
+        jamMasuk: d.jamMasuk || "-",
+        jamKeluar: d.jamKeluar || "-",
+        status: d.status || "-"
+      });
+    });
+  }
+
+  return allRows;
+}
+
+// =============================
+// 2) Export ke Excel
+// =============================
+function downloadExcel(rows) {
+  const headers = ["Nama", "Tanggal", "Jam Masuk", "Jam Keluar", "Status"];
+
+  let csv = headers.join(",") + "\n";
+  rows.forEach(r => {
+    csv += `${r.nama},${r.tanggal},${r.jamMasuk},${r.jamKeluar},${r.status}\n`;
+  });
+
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "absensi-export.csv";
+  a.click();
+}
+
+// =============================
+// 3) Saat tombol diklik
+// =============================
+document.getElementById("btnExport").addEventListener("click", async () => {
+  const rows = await loadAllData();
+  downloadExcel(rows);
+});
+</script>
+
+</body>
+</html>

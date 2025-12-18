@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+
+  
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="home.html">
+      <img src="images/logo2.png" alt="Logo" style="height:40px;">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="informasi.html">Informasi</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="profil.html">Profil</a></li>
+    </ul>
+
+    <div class="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Selamat Datang di <span>Icon+ KP Jember</span></h1>
+      <p>Monitoring pekerjaan harian, informasi tim, dan laporan perusahaan secara real-time.</p>
+      <a href="#report" class="btn-utama">Lihat Laporan</a>
+    </div>
+  </section>
+
+  <!-- BERITA ACARA -->
+  <section class="berita-acara">
+    <h2>Berita Acara Terbaru</h2>
+    <p>Informasi kegiatan, laporan, dan update terbaru dari Icon+ KP Jember.</p>
+
+    <div class="berita-container"></div>
+  </section>
+
+  <!-- EXPLORE SECTION -->
+  <section class="explore">
+    <h2>Jelajahi Website Kami</h2>
+    <div class="cards">
+      <div class="card"><span class="icon">📊</span><h3>Report</h3><p>Monitoring pekerjaan harian.</p></div>
+      <div class="card"><span class="icon">ℹ️</span><h3>Informasi</h3><p>Profil & visi misi.</p></div>
+      <div class="card"><span class="icon">👥</span><h3>Team</h3><p>Kenali tim kami.</p></div>
+      <div class="card"><span class="icon">✉️</span><h3>Kontak</h3><p>Hubungi kami.</p></div>
+    </div>
+  </section>
+
+  <!-- NAVBAR SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    });
+  </script>
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import {
+      collection,
+      getDocs,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const container = document.querySelector(".berita-container");
+
+    async function loadBerita() {
+      const q = query(collection(db, "berita"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+
+      snap.forEach(doc => {
+        const data = doc.data();
+
+        const mulai = data.mulaiTayang?.seconds
+          ? new Date(data.mulaiTayang.seconds * 1000).toLocaleDateString("id-ID")
+          : "-";
+
+        const card = `
+          <div class="card berita-card">
+            <h3>${data.judul}</h3>
+            <p>${data.deskripsi}</p>
+
+            <div class="berita-meta">
+              <span>- ${data.dibuatOleh ?? "-"}</span>
+              <span>${mulai}</span>
+            </div>
+          </div>
+        `;
+
+        container.insertAdjacentHTML("beforeend", card);
+      });
+    }
+
+    async function loadBirthdayCard() {
+      const snap = await getDocs(collection(db, "users"));
+
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, "0");
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const todayStr = `${dd}-${mm}`;
+
+      snap.forEach(doc => {
+        const data = doc.data();
+        if (!data.tanggal_lahir) return;
+
+        const tglUser = data.tanggal_lahir.substring(0, 5);
+
+        if (tglUser === todayStr) {
+          const birthdayCard = `
+            <div class="card birthday-card">
+              TODAY IT’S <br>
+              ${data.nama_lengkap?.toUpperCase() || data.nama?.toUpperCase() || ""} <br>
+              BIRTHDAY
+              <div class="birthday-icon">🎉</div>
+            </div>
+          `;
+
+          container.insertAdjacentHTML("beforeend", birthdayCard);
+        }
+      });
+    }
+
+    loadBerita();
+    loadBirthdayCard();
+  </script>
+
+</body>
+</html>

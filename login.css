@@ -1,0 +1,217 @@
+/* Font & Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #fff7db, #ffe9a9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 900px;
+  height: 520px;
+  display: flex;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+
+/* LEFT SIDE */
+.left-side {
+  width: 55%;
+  background: linear-gradient(180deg, #ffe082, #ffd54f);
+  padding: 50px 40px;
+  color: #4a3000;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-side h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.left-side p {
+  font-size: 14px;
+  max-width: 300px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.illustration {
+  width: 80%;
+  max-width: 320px;
+  height: auto;
+}
+
+/* RIGHT SIDE */
+.right-side {
+  width: 45%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fffef9;
+}
+
+.right-side h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #3b2600;
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 12px 15px;
+  border: 1.5px solid #e0c766;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #f5b400;
+  box-shadow: 0 0 5px rgba(245, 180, 0, 0.3);
+}
+
+/* REMEMBER ME + FORGOT */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #4b3c00;
+}
+
+.remember-forgot label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remember-forgot input[type="checkbox"] {
+  accent-color: #f9b935;
+  transform: scale(1.1);
+}
+
+.remember-forgot a {
+  text-decoration: none;
+  color: #b58300;
+  transition: color 0.3s;
+}
+
+.remember-forgot a:hover {
+  color: #d49b00;
+}
+
+/* BUTTONS */
+.login-btn {
+  background: #f9b935;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #f5a700;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  margin: 10px 0;
+}
+
+/* Google Button */
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1.5px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.google-btn:hover {
+  background: #f9f9f9;
+}
+
+.google-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    width: 90%;
+  }
+
+  .left-side, .right-side {
+    width: 100%;
+    padding: 30px;
+  }
+
+  .illustration {
+    width: 60%;
+  }
+}
+/* PASSWORD TOGGLE ICON */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px; /* ruang untuk icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: #b58300;
+  user-select: none;
+  transition: 0.3s;
+}
+
+.toggle-password:hover {
+  color: #f5a700;
+}
